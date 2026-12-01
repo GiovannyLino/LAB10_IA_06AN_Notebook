@@ -18,21 +18,48 @@ O notebook está salvo com as saídas, então dá para ler direto no GitHub: [LA
 10. Uso da API REST com `TestClient` do FastAPI
 11. Benchmark da busca exata
 
-## Importante: dependência do projeto completo
+## Estrutura
 
-Este repositório contém **apenas o notebook**. As células importam o pacote `app` (`app.chunking`, `app.embeddings`, `app.vector_store`, `app.main` etc.) e leem documentos da pasta `examples/`, que ficam no projeto completo. Para executar o notebook, use o projeto completo:
-
-```bash
-git clone https://github.com/KaueRCx/LAB10_IA_06AN.git
-cd LAB10_IA_06AN
-python -m venv .venv
-# ative o ambiente virtual e depois:
-pip install -r requirements-dev.txt
-jupyter notebook notebooks/LAB10_IA_06AN.ipynb
+```
+LAB10_IA_06AN.ipynb   # o notebook
+app/                  # código do banco vetorial importado pelo notebook
+├── embeddings.py     # HuggingFaceEmbedder
+├── vector_store.py   # VectorDB e Collection
+├── chunking.py       # divisão de textos
+├── loaders.py        # extração de texto (txt, md, csv, json, html, pdf)
+├── main.py           # API REST FastAPI (usada na seção da API)
+└── ...
+examples/             # documentos indexados no notebook
+requirements.txt      # dependências
 ```
 
-Na primeira execução o modelo (~470 MB) é baixado do HuggingFace Hub; depois disso tudo roda offline.
+## Como executar
 
-## Requisitos
+Requisitos: **Python 3.10+**.
 
-Python 3.10+, `sentence-transformers`, `numpy`, `pandas`, `matplotlib`, `fastapi` e `jupyter`.
+```bash
+git clone https://github.com/KaueRCx/LAB10_IA_06AN_Notebook.git
+cd LAB10_IA_06AN_Notebook
+python -m venv .venv
+```
+
+Ative o ambiente virtual:
+
+- Windows (PowerShell): `.\.venv\Scripts\Activate.ps1`
+- Linux / macOS: `source .venv/bin/activate`
+
+Instale as dependências e abra o notebook:
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # opcional: PyTorch só CPU (~200 MB)
+pip install -r requirements.txt
+jupyter notebook LAB10_IA_06AN.ipynb
+```
+
+Na primeira execução o modelo (~470 MB) é baixado do HuggingFace Hub e fica em cache. Depois disso tudo roda offline.
+
+O notebook grava os dados em `data/notebook_*`, pasta ignorada pelo git.
+
+## Projeto completo
+
+A versão completa, com interface web, CLI, testes e Docker, está em [KaueRCx/LAB10_IA_06AN](https://github.com/KaueRCx/LAB10_IA_06AN).
