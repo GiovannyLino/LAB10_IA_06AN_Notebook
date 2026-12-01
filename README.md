@@ -63,3 +63,13 @@ O notebook grava os dados em `data/notebook_*`, pasta ignorada pelo git.
 ## Projeto completo
 
 A versão completa, com interface web, CLI, testes e Docker, está em [KaueRCx/LAB10_IA_06AN](https://github.com/KaueRCx/LAB10_IA_06AN).
+
+## Autores
+
+- Kauê Righetti
+- Giovanny Lino
+- Guilherme Carmo
+- Henrique Lucila
+- Henzo Braga
+
+Projeto desenvolvido com auxílio do [Claude](https://claude.com/claude-code), da Anthropic.
