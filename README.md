@@ -66,6 +66,7 @@ A versão completa, com interface web, CLI, testes e Docker, está em [KaueRCx/L
 
 ## Autores
 
+- Bruno Machado
 - Kauê Righetti
 - Giovanny Lino
 - Guilherme Carmo
